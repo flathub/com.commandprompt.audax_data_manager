@@ -52,8 +52,8 @@ modules:
     build-commands: *postgresql-build-commands
     sources:
       - type: archive
-        url: https://ftp.postgresql.org/pub/source/v14.24/postgresql-14.24.tar.bz2
-        sha256: a7fa7ed3d558172355f51406097a7bd4f6b473be80f311ef7cda96bf383d8897
+        url: https://ftp.postgresql.org/pub/source/v14.25/postgresql-14.25.tar.bz2
+        sha256: 09af980eb3a5d0a8ad7a34b95031b1988bbcd430c87700a62d6234c0ed97ae4c
         x-checker-data:
           type: html
           url: https://ftp.postgresql.org/pub/source/
@@ -69,8 +69,8 @@ modules:
     build-commands: *postgresql-build-commands
     sources:
       - type: archive
-        url: https://ftp.postgresql.org/pub/source/v15.19/postgresql-15.19.tar.bz2
-        sha256: e1a64a87a46b825b88c082e4518161a47aab53c45694964f8ba1df28f7859f89
+        url: https://ftp.postgresql.org/pub/source/v15.20/postgresql-15.20.tar.bz2
+        sha256: 30e65cbbb771a39b553ed2df7e65622e65647aed55dbc19bd0fe853ff0a08442
         x-checker-data:
           type: html
           url: https://ftp.postgresql.org/pub/source/
@@ -86,8 +86,8 @@ modules:
     build-commands: *postgresql-build-commands
     sources:
       - type: archive
-        url: https://ftp.postgresql.org/pub/source/v16.15/postgresql-16.15.tar.bz2
-        sha256: c1575341fa7bd40f5274ea465b34390f4dc64cdd0770af327005caaeb9f6b7ed
+        url: https://ftp.postgresql.org/pub/source/v16.16/postgresql-16.16.tar.bz2
+        sha256: 9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a
         x-checker-data:
           type: html
           url: https://ftp.postgresql.org/pub/source/
@@ -103,8 +103,8 @@ modules:
     build-commands: *postgresql-build-commands
     sources:
       - type: archive
-        url: https://ftp.postgresql.org/pub/source/v17.11/postgresql-17.11.tar.bz2
-        sha256: dd27f2b3c59e73ed14aa3324901242bf69a032a6347805f274e6260322d42979
+        url: https://ftp.postgresql.org/pub/source/v17.12/postgresql-17.12.tar.bz2
+        sha256: 9cf136a703d8ee2f83465c43be4e9e8e7930c82b0bfba13be7e2537be769ac55
         x-checker-data:
           type: html
           url: https://ftp.postgresql.org/pub/source/
@@ -129,8 +129,8 @@ modules:
         ${FLATPAK_DEST}/bin/${tool}; done
     sources:
       - type: archive
-        url: https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2
-        sha256: 555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f
+        url: https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2
+        sha256: 441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd
         x-checker-data:
           type: html
           url: https://ftp.postgresql.org/pub/source/
@@ -155,7 +155,8 @@ modules:
     build-options:
       append-path: /app/lib/postgresql/18/bin
     build-commands:
-      - pip3 install --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} psycopg2 pgspecial click --no-build-isolation
+      - pip3 install --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST}
+        psycopg2 pgspecial click --no-build-isolation
     sources:
       - type: file
         url: https://files.pythonhosted.org/packages/c7/bc/f66df707ed1aec949fbf24e4460e4f4277a7ba23cdadb3965bb1f634ddb9/psycopg2-2.9.12.tar.gz
@@ -197,7 +198,8 @@ modules:
       - install -d ${FLATPAK_DEST}/audaxdm/server
       - cd pgmanage && cp -r pgmanage-server.py config.py pgmanage/ app/ ${FLATPAK_DEST}/audaxdm/server/
       # NW.js shell files.
-      - install -Dm644 -t ${FLATPAK_DEST}/audaxdm deploy/app/index.html deploy/app/package.json deploy/app/audaxdm_icon.png
+      - install -Dm644 -t ${FLATPAK_DEST}/audaxdm deploy/app/index.html deploy/app/package.json
+        deploy/app/audaxdm_icon.png
 
       # Launchers.
       - install -Dm755 audaxdm-app.sh ${FLATPAK_DEST}/bin/audaxdm-app
@@ -210,8 +212,10 @@ modules:
       - install -Dm644 -t ${FLATPAK_DEST}/share/metainfo deploy/linux/flatpak/${FLATPAK_ID}.metainfo.xml
 
       # Licences of the fonts bundled in the frontend.
-      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/fonts/Roboto pgmanage/app/static/pgmanage_frontend/src/assets/fonts/Roboto/LICENSE.txt
-      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/fonts/RobotoMono pgmanage/app/static/pgmanage_frontend/src/assets/fonts/RobotoMono/LICENSE.txt
+      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/fonts/Roboto
+        pgmanage/app/static/pgmanage_frontend/src/assets/fonts/Roboto/LICENSE.txt
+      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/fonts/RobotoMono
+        pgmanage/app/static/pgmanage_frontend/src/assets/fonts/RobotoMono/LICENSE.txt
     cleanup:
       - /audaxdm/server/app/static/pgmanage_frontend
       - /audaxdm/server/app/tests
